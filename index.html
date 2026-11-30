@@ -1,2 +1,84 @@
-# verduleria
-Demo mobile-first de catálogo para verdulería con promociones, carrito y pedidos por WhatsApp; preparada para Google Sheets.
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b2a">
+  <title>Verdulería Fresca</title>
+  <meta name="description" content="Frutas y verduras frescas con entrega a domicilio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Ir al inicio">
+      <span class="brand-mark">V</span>
+      <span>Verdulería <b>Fresca</b></span>
+    </a>
+    <button class="cart-button" id="openCart" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6.1M9.5 20a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm9 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg>
+      <span>Carrito</span>
+      <b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> Fresco todos los días</span>
+        <h1>Lo mejor de la huerta,<br><em>en tu mesa.</em></h1>
+        <p>Calidad seleccionada, precios justos y entrega rápida en tu zona.</p>
+        <a class="hero-action" href="#catalogo">Ver productos <span>↓</span></a>
+      </div>
+      <div class="hero-visual" aria-label="Verduras frescas">
+        <div class="hero-orb"></div>
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85" alt="Verduras frescas en una verdulería">
+      </div>
+    </section>
+
+    <section class="shop" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Nuestro catálogo</span>
+          <h2>Productos frescos</h2>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" type="search" placeholder="Buscar productos" aria-label="Buscar productos">
+        </div>
+      </div>
+
+      <div class="filters" id="filters" role="list" aria-label="Categorías"></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="info-strip" aria-label="Beneficios">
+      <article><span>01</span><div><b>Frescura garantizada</b><p>Productos seleccionados cada día</p></div></article>
+      <article><span>02</span><div><b>Entrega rápida</b><p>Te lo llevamos a domicilio</p></div></article>
+      <article><span>03</span><div><b>Compra simple</b><p>Armá tu pedido por WhatsApp</p></div></article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-mark">V</span><span>Verdulería <b>Fresca</b></span></div>
+    <p>Fresco, natural y cerca de vos.</p>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Carrito de compras">
+    <div class="cart-header"><h2>Tu pedido</h2><button id="closeCart" aria-label="Cerrar">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="total"><span>Total estimado</span><strong id="cartTotal">$0</strong></div>
+      <button class="whatsapp-button" id="checkout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4Zm-8.3 18.2h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.7 9.7 0 0 1 2.2 12c0-5.5 4.5-9.9 10-9.9 2.7 0 5.2 1 7.1 2.9a9.9 9.9 0 0 1-7.1 16.7Zm5.4-7.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.2-.1-.4-.2-.7-.3Z"/></svg>
+        Continuar por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
