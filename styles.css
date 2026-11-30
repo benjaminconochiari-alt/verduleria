@@ -1,2 +1,2 @@
-/* Ajustes de legibilidad y estado de carga */
-.trust-row b{display:block;margin-bottom:5px;line-height:1.35}.trust-row small{display:block;line-height:1.45}.catalog-status{grid-column:1/-1;margin:0;padding:24px 12px;color:#758078;text-align:center;font-size:13px}.filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+/* Legibilidad, reserva para la carga y estado vacío del carrito */
+.trust-row b{display:block;margin:0 0 5px;line-height:1.35}.trust-row small{display:block;line-height:1.45}.catalog-status{grid-column:1/-1;margin:0;padding:24px 12px;color:#758078;text-align:center;font-size:13px}.filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}.whatsapp-button:disabled{background:#aeb8af!important;color:#fff!important;opacity:.62;cursor:not-allowed!important;box-shadow:none}.cart-empty-message[hidden]{display:none}
